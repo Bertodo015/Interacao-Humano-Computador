@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>Feedback de Salvamento</title>
+</head>
+<body>
+    <button id="saveButton">Salvar Dados</button>
+    <p id="status"></p>
+
+    <script>
+        const saveButton = document.getElementById('saveButton');
+        const statusEl = document.getElementById('status');
+        
+        saveButton.addEventListener('click', () => {
+            //Simula uma chamada de API que demora 3 segundos
+            /*setTimeout(() => {
+                statusEl.textContent = 'Dados salvos com sucesso!';
+            }, 3000);*/
+
+
+            //informa o que está acontecendo
+            saveButton.textContent = "Salvando...";
+            saveButton.disabled = true; //evita cliques duplos
+            statusEl.textContent = "";
+
+            //Simula a chamada da API
+            setTimeout(() => {
+                //confirma o sucesso
+                statusEl.textContent = "Dados salvos com sucesso!";
+                saveButton.textContent = "Salvar Dados";
+                saveButton.disabled = false;
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
